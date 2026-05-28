@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Safety First · Rubber Base Application Rules</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b1e33;
+      --secondary: #475569;
+      --accent: #3b82f6;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--primary);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .memo-container {
+      background: var(--card-bg);
+      max-width: 880px;
+      width: 100%;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 0;
+    }
+
+    .block {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      transition: box-shadow 0.1s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .block::before {
+      content: attr(data-letter);
+      position: absolute;
+      right: -2px;
+      bottom: -18px;
+      font-size: 6rem;
+      font-weight: 900;
+      color: rgba(11, 30, 51, 0.03);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    .rule-content {
+      position: relative;
+      z-index: 1;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+
+    .rule-content p {
+      margin-bottom: 0;
+    }
+
+    .prohibited {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 20px;
+    }
+
+    .btn-download {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .btn-download:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      background: #0f2a46;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .memo-container {
+        padding: 18px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .controls {
+        display: none;
+      }
+      .memo-container {
+        box-shadow: none;
+        border: none;
+        padding: 10px;
+        max-width: 100%;
+      }
+      .block::before {
+        color: rgba(0, 0, 0, 0.04) !important;
+      }
+      .block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="memo-container">
+  <header>
+    <h1>Rubber Base: Key Application Rules</h1>
+  </header>
+
+  <div class="grid">
+    <div class="block" data-letter="1">
+      <div class="block-header">
+        <h3>Product Type</h3>
+      </div>
+      <div class="rule-content">
+        <p>Only flexible (rubber) base coats.</p>
+      </div>
+    </div>
+
+    <div class="block" data-letter="2">
+      <div class="block-header">
+        <h3>Thickness</h3>
+      </div>
+      <div class="rule-content">
+        <p>Ultra-thin layer (the nail must not become visually thicker).</p>
+      </div>
+    </div>
+
+    <div class="block" data-letter="3">
+      <div class="block-header">
+        <h3>Technique</h3>
+      </div>
+      <div class="rule-content">
+        <p>Rub-in motions with a semi-dry brush.</p>
+      </div>
+    </div>
+
+    <div class="block" data-letter="4">
+      <div class="block-header">
+        <h3>Leveling</h3>
+      </div>
+      <div class="rule-content">
+        <p class="prohibited">STRICTLY PROHIBITED</p>
+        <p>(Creating light reflections)</p>
+      </div>
+    </div>
+
+    <div class="block" data-letter="5">
+      <div class="block-header">
+        <h3>Curing</h3>
+      </div>
+      <div class="rule-content">
+        <p>Full polymerization time according to the instructions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-download" onclick="window.print();">
+    Download Memo (PDF)
+  </button>
+</div>
+
+</body>
+</html>
